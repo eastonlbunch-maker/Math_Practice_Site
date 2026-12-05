@@ -1,26 +1,90 @@
 
 <!DOCTYPE html>
-<!-- GitHub Pages rebuild -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unblocked Games</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GN Games | Unblocked Games</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>🎮 Unblocked Games</h1>
-    <p>Your ultimate gaming zone</p>
+
+<div class="background"></div>
+
+<aside class="sidebar">
+  <h2 class="logo">GN<span>GAMES</span></h2>
+
+  <p class="nav-label">MENU</p>
+  <a class="nav active" href="#">⌂ Dashboard</a>
+  <a class="nav" href="#games">🎮 Games</a>
+  <a class="nav" href="#categories">▦ Categories</a>
+
+  <p class="nav-label">DISCOVER</p>
+  <a class="nav" href="#games">🔥 Popular Games</a>
+  <a class="nav" href="#games">⭐ Featured</a>
+
+  <div class="sidebar-bottom">
+    <span>GN GAMES</span>
+    <p>Your gaming destination.</p>
+  </div>
+</aside>
+
+<main class="main">
+
+  <header class="topbar">
+    <div>
+      <span class="status-dot"></span>
+      ONLINE GAMING
+    </div>
+
+    <input id="search" type="search"
+      placeholder="Search games...">
   </header>
 
-  <main>
-    <input id="search" placeholder="Search games...">
+  <section class="hero">
+    <div class="hero-content">
+      <span class="featured-tag">✦ FEATURED</span>
+      <h1>WELCOME TO<br><span>GN GAMES.</span></h1>
+      <p>Discover games. Play anytime. Have fun.</p>
+      <a href="#games" class="play-button">EXPLORE GAMES →</a>
+    </div>
+    <div class="hero-decoration">GN</div>
+  </section>
 
-    <h2>Popular Games</h2>
-    <section id="games" class="games"></section>
-  </main>
+  <section id="categories">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">FIND YOUR FAVORITE</span>
+        <h2>Categories</h2>
+      </div>
+    </div>
 
-  <script src="games.js"></script>
+    <div class="category-list">
+      <button class="category active" data-category="All">All Games</button>
+      <button class="category" data-category="Puzzle">Puzzle</button>
+      <button class="category" data-category="Arcade">Arcade</button>
+      <button class="category" data-category="Clicker">Clicker</button>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">PICK YOUR NEXT GAME</span>
+        <h2>Popular Games</h2>
+      </div>
+      <span class="game-count" id="game-count"></span>
+    </div>
+
+    <div class="games" id="game-list"></div>
+  </section>
+
+  <footer>
+    <p>© 2026 GN Games. Made for gamers.</p>
+  </footer>
+
+</main>
+
+<script src="games.js"></script>
 </body>
 </html>
