@@ -1,35 +1,50 @@
 
+/* =========================
+   GN GAMES - GAME LIBRARY
+========================= */
+
 const games = [
   {
     name: "2048",
     category: "Puzzle",
     icon: "🔢",
-    description: "Combine tiles and reach 2048.",
+    description: "Combine numbers and reach 2048!",
     url: "https://play2048.co/"
   },
+
   {
     name: "Cookie Clicker",
     category: "Clicker",
     icon: "🍪",
-    description: "Bake cookies and build an empire.",
+    description: "Bake cookies and build your empire!",
     url: "https://orteil.dashnet.org/cookieclicker/"
   }
 ];
 
-const container = document.getElementById("game-list");
-const search = document.getElementById("search");
-const count = document.getElementById("game-count");
-const categoryButtons = document.querySelectorAll(".category");
+/* =========================
+   PAGE ELEMENTS
+========================= */
 
-let selectedCategory = "All";
+const container = document.getElementById("gamesList");
+const search = document.getElementById("search");
+const categoryFilter = document.getElementById("categoryFilter");
+const gameCount = document.getElementById("gameCount");
+const noResults = document.getElementById("noResults");
+
+/* =========================
+   DISPLAY GAMES
+========================= */
 
 function displayGames() {
-  const query = search.value.toLowerCase();
+  const searchValue = search.value.toLowerCase().trim();
+  const selectedCategory = categoryFilter.value;
 
-  const filtered = games.filter(game => {
+  container.innerHTML = "";
+
+  const filteredGames = games.filter(game => {
     const matchesSearch =
-      game.name.toLowerCase().includes(query) ||
-      game.category.toLowerCase().includes(query);
+      game.name.toLowerCase().includes(searchValue) ||
+      game.category.toLowerCase().includes(searchValue);
 
     const matchesCategory =
       selectedCategory === "All" ||
@@ -38,16 +53,13 @@ function displayGames() {
     return matchesSearch && matchesCategory;
   });
 
-  container.innerHTML = "";
-  count.textContent = `${filtered.length} GAMES`;
+  gameCount.textContent =
+    filteredGames.length +
+    (filteredGames.length === 1 ? " Game" : " Games");
 
-  if (filtered.length === 0) {
-    container.innerHTML =
-      '<p class="empty">No games found. Try another search!</p>';
-    return;
-  }
+  noResults.hidden = filteredGames.length !== 0;
 
-  filtered.forEach(game => {
+  filteredGames.forEach(game => {
     const card = document.createElement("a");
 
     card.className = "game";
@@ -65,31 +77,35 @@ function displayGames() {
     const description = document.createElement("p");
     description.textContent = game.description;
 
-    const category = document.createElement("p");
+    const bottom = document.createElement("div");
+    bottom.className = "game-bottom";
+
+    const category = document.createElement("span");
+    category.className = "game-category";
     category.textContent = game.category;
 
     const play = document.createElement("span");
     play.className = "play-label";
-    play.textContent = "PLAY NOW →";
+    play.textContent = "PLAY →";
 
-    card.append(icon, title, description, category, play);
+    bottom.append(category, play);
+
+    card.append(icon, title, description, bottom);
+
     container.appendChild(card);
   });
 }
 
+/* =========================
+   SEARCH AND FILTERS
+========================= */
+
 search.addEventListener("input", displayGames);
 
-categoryButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    selectedCategory = button.dataset.category;
+categoryFilter.addEventListener("change", displayGames);
 
-    categoryButtons.forEach(item =>
-      item.classList.remove("active")
-    );
-
-    button.classList.add("active");
-    displayGames();
-  });
-});
+/* =========================
+   INITIALIZE
+========================= */
 
 displayGames();
