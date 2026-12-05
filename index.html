@@ -5,87 +5,194 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GN Games | Unblocked Games</title>
+
+  <title>Math Practice | Fun</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="background"></div>
+  <!-- Welcome Popup -->
+  <div id="welcomePopup" class="welcome-overlay">
+    <div class="welcome-box">
+      <div class="welcome-icon">👋</div>
+      <h2>Hey!</h2>
 
-<aside class="sidebar">
-  <h2 class="logo">GN<span>GAMES</span></h2>
+      <p>
+        Putting this in an about:blank tab is recommended
+        for the best experience!
+      </p>
 
-  <p class="nav-label">MENU</p>
-  <a class="nav active" href="#">⌂ Dashboard</a>
-  <a class="nav" href="#games">🎮 Games</a>
-  <a class="nav" href="#categories">▦ Categories</a>
+      <div class="welcome-buttons">
+        <button class="sure-button" onclick="openAboutBlank()">
+          Sure!
+        </button>
 
-  <p class="nav-label">DISCOVER</p>
-  <a class="nav" href="#games">🔥 Popular Games</a>
-  <a class="nav" href="#games">⭐ Featured</a>
-
-  <div class="sidebar-bottom">
-    <span>GN GAMES</span>
-    <p>Your gaming destination.</p>
+        <button class="no-thanks" onclick="closeWelcome()">
+          No thanks!
+        </button>
+      </div>
+    </div>
   </div>
-</aside>
 
-<main class="main">
+  <!-- Main Website -->
+  <div class="app">
 
-  <header class="topbar">
-    <div>
-      <span class="status-dot"></span>
-      ONLINE GAMING
-    </div>
-
-    <input id="search" type="search"
-      placeholder="Search games...">
-  </header>
-
-  <section class="hero">
-    <div class="hero-content">
-      <span class="featured-tag">✦ FEATURED</span>
-      <h1>WELCOME TO<br><span>GN GAMES.</span></h1>
-      <p>Discover games. Play anytime. Have fun.</p>
-      <a href="#games" class="play-button">EXPLORE GAMES →</a>
-    </div>
-    <div class="hero-decoration">GN</div>
-  </section>
-
-  <section id="categories">
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow">FIND YOUR FAVORITE</span>
-        <h2>Categories</h2>
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">GN</span>
+        <span>Games</span>
       </div>
-    </div>
 
-    <div class="category-list">
-      <button class="category active" data-category="All">All Games</button>
-      <button class="category" data-category="Puzzle">Puzzle</button>
-      <button class="category" data-category="Arcade">Arcade</button>
-      <button class="category" data-category="Clicker">Clicker</button>
-    </div>
-  </section>
+      <nav>
+        <a href="#home" class="nav-link active">⌂ Dashboard</a>
+        <a href="#games" class="nav-link">🎮 All Games</a>
+        <a href="#popular" class="nav-link">🔥 Popular Games</a>
+        <a href="#favorites" class="nav-link">⭐ Favorites</a>
+      </nav>
 
-  <section id="games">
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow">PICK YOUR NEXT GAME</span>
-        <h2>Popular Games</h2>
+      <div class="sidebar-bottom">
+        <p>YOUR GAMING ZONE</p>
+        <div class="sidebar-card">
+          <span>🎮</span>
+          <strong>Ready to play?</strong>
+          <small>Find your next favorite game!</small>
+        </div>
       </div>
-      <span class="game-count" id="game-count"></span>
-    </div>
+    </aside>
 
-    <div class="games" id="game-list"></div>
-  </section>
+    <main class="main-content" id="home">
 
-  <footer>
-    <p>© 2026 GN Games. Made for gamers.</p>
-  </footer>
+      <!-- Top Navigation -->
+      <header class="topbar">
+        <div class="mobile-logo">GN Games</div>
 
-</main>
+        <div class="topbar-right">
+          <span class="status-dot"></span>
+          <span>Games Online</span>
+        </div>
+      </header>
 
-<script src="games.js"></script>
+      <!-- Hero Banner -->
+      <section class="hero" id="popular">
+        <div class="hero-content">
+          <span class="hero-label">🔥 FEATURED GAMES</span>
+
+          <h1>Math Practice <span>| Fun</span></h1>
+
+          <p>
+            Your ultimate gaming destination.
+            Discover games, explore new worlds,
+            and have fun!
+          </p>
+
+          <a href="#games" class="hero-button">
+            Explore Games →
+          </a>
+        </div>
+
+        <div class="hero-decoration">GN</div>
+      </section>
+
+      <!-- Game Controls -->
+      <section class="games-section" id="games">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-label">YOUR COLLECTION</span>
+            <h2>Explore Games</h2>
+          </div>
+
+          <span class="game-count" id="gameCount">0 Games</span>
+        </div>
+
+        <div class="game-controls">
+          <input
+            type="search"
+            id="search"
+            placeholder="🔍 Search games..."
+            autocomplete="off"
+          >
+
+          <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Puzzle">Puzzle</option>
+            <option value="Clicker">Clicker</option>
+            <option value="Arcade">Arcade</option>
+            <option value="Action">Action</option>
+            <option value="Sports">Sports</option>
+          </select>
+        </div>
+
+        <!-- Game Cards -->
+        <div class="games-grid" id="gamesList"></div>
+
+        <div id="noResults" class="no-results" hidden>
+          <span>🎮</span>
+          <h3>No games found!</h3>
+          <p>Try searching for something else.</p>
+        </div>
+
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <div class="footer-logo">GN Games</div>
+        <p>Math Practice | Fun</p>
+        <small>Made for fun. Enjoy your games!</small>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="games.js"></script>
+
+  <!-- Welcome Popup Functions -->
+  <script>
+    function closeWelcome() {
+      document.getElementById("welcomePopup").style.display = "none";
+    }
+
+    function openAboutBlank() {
+      const newTab = window.open("about:blank", "_blank");
+
+      if (!newTab) {
+        alert("Pop-ups are blocked! Please allow pop-ups and try again.");
+        return;
+      }
+
+      try {
+        const html = document.documentElement.cloneNode(true);
+
+        // Hide popup in the new tab
+        const popup = html.querySelector("#welcomePopup");
+
+        if (popup) {
+          popup.style.display = "none";
+        }
+
+        // Make CSS and JavaScript load from GitHub Pages
+        const base = newTab.document.createElement("base");
+        base.href = "https://eastonlbunch-maker.github.io/Math_Practice_Site/";
+
+        html.querySelector("head").prepend(base);
+
+        newTab.document.open();
+        newTab.document.write("<!DOCTYPE html>" + html.outerHTML);
+        newTab.document.close();
+
+        // Prevent the new page from accessing its opener
+        newTab.opener = null;
+
+        closeWelcome();
+
+      } catch (error) {
+        newTab.close();
+        alert("Something went wrong opening the new tab. Please try again.");
+      }
+    }
+  </script>
+
 </body>
 </html>
